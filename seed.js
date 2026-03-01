@@ -1,0 +1,102 @@
+import fs from 'fs';
+
+const sampleRecipes = [
+  {
+    id: '1',
+    title: 'Spaghetti Carbonara',
+    image_url: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400',
+    category: 'Lunch',
+    ingredients: [
+      '400g spaghetti',
+      '200g guanciale',
+      '4 eggs',
+      '100g Parmesan cheese',
+      'Black pepper',
+      'Salt',
+    ],
+    steps: [
+      'Cook spaghetti in salted boiling water',
+      'Fry guanciale until crispy',
+      'Beat eggs with cheese and pepper',
+      'Mix hot pasta with guanciale',
+      'Combine with egg mixture off heat',
+    ],
+    duration: 30,
+    difficulty: 'Medium',
+    rating: 4.5,
+    is_favorite: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '2',
+    title: 'Chocolate Chip Cookies',
+    image_url: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400',
+    category: 'Dessert',
+    ingredients: [
+      '2 cups flour',
+      '1 cup butter',
+      '3/4 cup sugar',
+      '3/4 cup brown sugar',
+      '2 eggs',
+      '2 tsp vanilla',
+      '1 tsp baking soda',
+      '1 tsp salt',
+      '2 cups chocolate chips',
+    ],
+    steps: [
+      'Preheat oven to 375°F',
+      'Mix butter and sugars',
+      'Add eggs and vanilla',
+      'Combine flour, baking soda, and salt',
+      'Mix wet and dry ingredients',
+      'Fold in chocolate chips',
+      'Bake for 9-12 minutes',
+    ],
+    duration: 45,
+    difficulty: 'Easy',
+    rating: 4.8,
+    is_favorite: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '3',
+    title: 'Greek Salad',
+    image_url: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400',
+    category: 'Lunch',
+    ingredients: [
+      '4 tomatoes',
+      '1 cucumber',
+      '1 red onion',
+      '200g feta cheese',
+      '100g Kalamata olives',
+      'Olive oil',
+      'Oregano',
+      'Salt and pepper',
+    ],
+    steps: [
+      'Chop tomatoes and cucumber',
+      'Slice red onion',
+      'Combine vegetables in bowl',
+      'Add olives and feta',
+      'Dress with olive oil and oregano',
+      'Season with salt and pepper',
+    ],
+    duration: 15,
+    difficulty: 'Easy',
+    rating: 4.3,
+    is_favorite: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+];
+
+const db = {
+  users: [],
+  recipes: sampleRecipes,
+  favorites: [],
+};
+
+fs.writeFileSync('db.json', JSON.stringify(db, null, 2));
+console.log('Database seeded with sample recipes!');
